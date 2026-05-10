@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Travel Consulting | STC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-deep: #0f1a30;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --off-white: #f8f6f1;
+    --gray: #8a8fa3;
+    --text: #2c3050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(15,26,48,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--navy-deep);
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-text span:first-child {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+  }
+
+  .logo-text span:last-child {
+    font-size: 0.6rem;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy-deep) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light) !important;
+    color: var(--navy-deep) !important;
+    transform: translateY(-1px);
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy-deep);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 20% 80%, rgba(26,39,68,0.8) 0%, transparent 60%);
+  }
+
+  .globe-decoration {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    opacity: 0.6;
+  }
+
+  .globe-decoration::before, .globe-decoration::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .globe-decoration::before {
+    inset: 40px;
+  }
+
+  .globe-decoration::after {
+    inset: 100px;
+  }
+
+  .orbit-line {
+    position: absolute;
+    right: -130px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-25deg);
+    width: 700px;
+    height: 300px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 5% 5rem;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-eyebrow span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 5%;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 5%;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-label span {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .section-label .line {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  h2.light { color: var(--white); }
+
+  /* ── À PROPOS ── */
+  #apropos {
+    background: var(--white);
+  }
+
+  .apropos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .apropos-visual {
+    position: relative;
+  }
+
+  .apropos-card {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .apropos-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .apropos-card-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+  }
+
+  .apropos-card-quote em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .apropos-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .pillar::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .apropos-text .section-label { margin-bottom: 1.5rem; }
+
+  .apropos-text h2 { margin-bottom: 1.5rem; }
+
+  .apropos-text p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #555;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .positioning-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.7rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+  }
+
+  .services-header h2 { color: var(--white); margin-bottom: 1rem; }
+
+  .services-header p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 2.8rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s, border-color 0.4s, transform 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 0;
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,0.06));
+    transition: height 0.4s;
+  }
+
+  .service-card:hover {
+    background: rgba(201,168,76,0.05);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 1.8rem;
+    font-size: 1.2rem;
+    transition: border-color 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    border-color: var(--gold);
+  }
+
+  .service-num {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.07);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num {
+    color: rgba(201,168,76,0.12);
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .service-card p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 1px;
+    font-weight: 500;
+  }
+
+  /* ── SEGMENTS ── */
+  #segments {
+    background: var(--off-white);
+  }
+
+  .segments-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .segments-text h2 { margin-bottom: 1.5rem; }
+
+  .segments-text p {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: #666;
+    font-weight: 300;
+  }
+
+  .segments-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .seg-card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 2rem 1.8rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .seg-card:hover {
+    border-left-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateX(4px);
+  }
+
+  .seg-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .seg-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .seg-card p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #888;
+    font-weight: 300;
+  }
+
+  .seg-card.secondary {
+    background: var(--navy);
+  }
+
+  .seg-card.secondary h4 { color: var(--gold); }
+  .seg-card.secondary p { color: rgba(255,255,255,0.5); }
+
+  /* ── CANAUX ── */
+  #canaux {
+    background: var(--white);
+  }
+
+  .canaux-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .canaux-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .canaux-header p {
+    max-width: 380px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: #888;
+    font-weight: 300;
+  }
+
+  .canaux-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .canal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .canal-item:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.1);
+  }
+
+  .canal-badge {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .canal-item h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .canal-item p {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .strategy-banner {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strategy-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+  }
+
+  .strategy-banner p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .strategy-banner strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::after {
+    content: 'STC';
+    position: absolute;
+    right: -2rem;
+    bottom: -3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    font-weight: 600;
+    color: rgba(201,168,76,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-text h2 { color: var(--white); margin-bottom: 1.5rem; }
+
+  .contact-text p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.82rem;
+    font-weight: 300;
+  }
+
+  .contact-row span:first-child {
+    color: var(--gold);
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group select option { background: var(--navy-deep); }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    padding: 1.1rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+    align-self: flex-start;
+    width: 100%;
+  }
+
+  .form-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .footer-brand .logo-mark {
+    width: 34px; height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .footer-brand span {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .canaux-grid { grid-template-columns: repeat(2, 1fr); }
+    .segments-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy-deep); padding: 2rem 5%; gap: 1.5rem; border-top: 1px solid rgba(201,168,76,0.1); }
+    .nav-links.open { display: flex; }
+
+    .hamburger { display: flex; }
+
+    .hero-content { padding: 7rem 5% 8rem; }
+    .hero-stats { position: static; flex-direction: row; justify-content: flex-start; padding: 2rem 5% 0; gap: 2rem; }
+    .hero-stats { opacity: 1; animation: none; }
+
+    .apropos-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .segments-cards { grid-template-columns: 1fr; }
+
+    .canaux-grid { grid-template-columns: 1fr; }
+    .canaux-header { flex-direction: column; align-items: flex-start; }
+
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .footer-links { flex-wrap: wrap; gap: 1.2rem; }
+
+    section { padding: 5rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="logo-mark">STC</div>
+    <div class="logo-text">
+      <span>Smart Travel</span>
+      <span>Consulting</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#apropos">À Propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#segments">Clientèle</a></li>
+    <li><a href="#canaux">Canaux</a></li>
+    <li><a href="#contact" class="nav-cta">Nous Contacter</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="globe-decoration"></div>
+  <div class="orbit-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Smart Travel Consulting</span>
+    </div>
+    <h1>Voyagez avec<br><em>intelligence</em> &amp;<br>confiance</h1>
+    <p class="hero-desc">Votre partenaire d'accompagnement pour tous vos projets de mobilité internationale. Nous transformons chaque démarche en une expérience fluide, personnalisée et sans stress.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Découvrir nos services</a>
+      <a href="#contact" class="btn-outline">Prendre rendez-vous</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Accompagnement<br>personnalisé</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Segments<br>de clientèle</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">Canaux<br>d'acquisition</span>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="apropos-grid">
+    <div class="apropos-visual reveal">
+      <div class="apropos-card">
+        <p class="apropos-card-quote">"Un partenaire d'accompagnement,<br>pas un <em>simple prestataire</em>"</p>
+        <div class="apropos-pillars">
+          <div class="pillar">La proximité et l'écoute</div>
+          <div class="pillar">La clarté des étapes</div>
+          <div class="pillar">Le suivi personnalisé</div>
+          <div class="pillar">La transparence totale</div>
+          <div class="pillar">La confiance à long terme</div>
+        </div>
+      </div>
+    </div>
+    <div class="apropos-text reveal">
+      <div class="section-label">
+        <div class="line"></div>
+        <span>Notre philosophie</span>
+      </div>
+      <h2>Une approche <em style="font-style:italic;color:var(--gold)">humaine</em> du voyage</h2>
+      <p>Smart Travel Consulting est né d'une conviction simple : chaque projet de mobilité mérite une attention particulière. Que vous soyez étudiant cherchant à partir à l'étranger, professionnel en quête de nouvelles opportunités ou entrepreneur — nous sommes là pour vous guider.</p>
+      <p>Notre modèle repose sur la confiance, la transparence et un accompagnement de bout en bout. Nous ne vendons pas de rêves, nous construisons des projets de vie.</p>
+      <div class="positioning-tag">Partenaire · Pas prestataire</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label" style="justify-content:center">
+      <div class="line"></div>
+      <span>Ce que nous faisons</span>
+      <div class="line"></div>
+    </div>
+    <h2 class="light">Nos <em style="font-style:italic;color:var(--gold)">services</em></h2>
+    <p>Des solutions sur mesure pour chaque étape de votre projet de mobilité internationale.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">✈️</div>
+      <h3>Accompagnement académique & préparation de dossiers</h3>
+      <p>Orientation, constitution de dossiers, candidatures aux universités étrangères. Nous vous guidons à chaque étape pour maximiser vos chances d'admission.</p>
+      <div class="service-tags">
+        <span class="tag">Visa étudiant</span>
+        <span class="tag">Dossiers</span>
+        <span class="tag">Conseils</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">🌍</div>
+      <h3>Mobilité professionnelle</h3>
+      <p>Accompagnement des jeunes actifs et professionnels dans leurs démarches de mobilité internationale : permis de travail, relocation, intégration.</p>
+      <div class="service-tags">
+        <span class="tag">Permis de travail</span>
+        <span class="tag">Relocation</span>
+        <span class="tag">Coaching</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">💼</div>
+      <h3>Conseil aux entrepreneurs</h3>
+      <p>Support stratégique pour les entrepreneurs et porteurs de projets souhaitant s'implanter à l'étranger ou développer leur activité à l'international.</p>
+      <div class="service-tags">
+        <span class="tag">Implantation</span>
+        <span class="tag">Stratégie</span>
+        <span class="tag">Réseau</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">⭐</div>
+      <h3>Bourses d'études & inscriptions aux universités</h3>
+      <p>Une aide pour l'obtention de bourses d'études et l'inscription à l'université.</p>
+      <div class="service-tags">
+        <span class="tag">Universités</span>
+        <span class="tag">Sur mesure</span>
+        <span class="tag">Bourses</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon">📋</div>
+      <h3>Traduction & formation</h3>
+      <p>Services de traduction de documents officiels, préparation aux entretiens consulaires et formations pour optimiser vos démarches administratives.</p>
+      <div class="service-tags">
+        <span class="tag">Traduction</span>
+        <span class="tag">Formation</span>
+        <span class="tag">Préparation</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon">🏢</div>
+      <h3>Partenariat avec les écoles de langues & universités</h3>
+      <p>Partenariats avec les écoles de langues & universités pour une assistance complète</p>
+      <div class="service-tags">
+        <span class="tag">Langues</span>
+        <span class="tag">Partenariats</span>
+        <span class="tag">Assistance</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEGMENTS -->
+<section id="segments">
+  <div class="segments-layout">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="line"></div>
+        <span>Notre clientèle</span>
+      </div>
+      <h2>Des profils <em style="font-style:italic;color:var(--gold)">variés</em>,<br>une approche unique</h2>
+      <br>
+      <p>Le cœur de notre modèle : moins de volume, mais des clients plus qualifiés et à plus forte valeur. Chaque accompagnement est unique.</p>
+    </div>
+    <div class="segments-cards">
+      <div class="seg-card reveal">
+        <span class="seg-icon">🎓</span>
+        <h4>Étudiants & familles</h4>
+        <p>Accompagnement complet pour les projets d'études à l'étranger, des visas, les démarches d'admission aux logements.</p>
+      </div>
+      <div class="seg-card reveal">
+        <span class="seg-icon">🚀</span>
+        <h4>Jeunes actifs & pros</h4>
+        <p>Support pour la mobilité professionnelle internationale, expatriation et nouvelles opportunités de carrière.</p>
+      </div>
+      <div class="seg-card reveal">
+        <span class="seg-icon">💡</span>
+        <h4>Entrepreneurs & projets</h4>
+        <p>Conseil stratégique pour l'implantation à l'étranger et le développement de projets à l'international.</p>
+      </div>
+      <div class="seg-card secondary reveal">
+        <span class="seg-icon">✨</span>
+        <h4>Bourses d'études & inscriptions aux universités</h4>
+        <p style="color:rgba(255,255,255,0.5)">Une aide pour l'obtention de bourses d'études et l'inscription à l'université.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANAUX -->
+<section id="canaux">
+  <div class="canaux-inner">
+    <div class="canaux-header">
+      <div>
+        <div class="section-label">
+          <div class="line"></div>
+          <span>Comment nous rejoindre</span>
+        </div>
+        <h2>Nos canaux<br>de <em style="font-style:italic;color:var(--gold)">communication</em></h2>
+      </div>
+      <p class="reveal">Présents là où vous êtes. Notre stratégie combine le digital et la proximité locale pour vous accompagner au mieux.</p>
+    </div>
+
+    <div class="canaux-grid">
+      <div class="canal-item reveal">
+        <div class="canal-badge">📱</div>
+        <div>
+          <h4>TikTok</h4>
+          <p>Premier canal d'acquisition. Contenu éducatif et inspirationnel pour notre communauté.</p>
+        </div>
+      </div>
+      <div class="canal-item reveal">
+        <div class="canal-badge">👥</div>
+        <div>
+          <h4>Facebook</h4>
+          <p>Communauté et partage d'expériences. Groupes thématiques et actualités.</p>
+        </div>
+      </div>
+      <div class="canal-item reveal">
+        <div class="canal-badge">💬</div>
+        <div>
+          <h4>WhatsApp Business</h4>
+          <p>Canal de conversion privilégié. Échanges directs et suivi personnalisé.</p>
+        </div>
+      </div>
+      <div class="canal-item reveal">
+        <div class="canal-badge">🤝</div>
+        <div>
+          <h4>Bouche-à-oreille</h4>
+          <p>Recommandations et réseau de confiance. Notre meilleur ambassadeur.</p>
+        </div>
+      </div>
+      <div class="canal-item reveal">
+        <div class="canal-badge">🏘️</div>
+        <div>
+          <h4>Partenariats locaux</h4>
+          <p>Collaborations avec des acteurs locaux pour renforcer notre présence terrain.</p>
+        </div>
+      </div>
+      <div class="canal-item reveal">
+        <div class="canal-badge">🎤</div>
+        <div>
+          <h4>Événements & sessions</h4>
+          <p>Sessions d'information, webinaires et rencontres pour informer et convertir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-banner reveal">
+      <span style="font-size:2rem">🎯</span>
+      <p><strong>Stratégie hybride :</strong> Digital (LS Consulting) + Proximité locale — un modèle léger, flexible, à forte marge qui nous permet d'être là où nos clients ont besoin de nous, avec la réactivité qu'ils méritent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text reveal">
+      <div class="section-label">
+        <div class="line" style="background:rgba(201,168,76,0.5)"></div>
+        <span>Parlons de votre projet</span>
+      </div>
+      <h2 class="light">Commençons votre <em style="font-style:italic;color:var(--gold)">voyage</em> ensemble</h2>
+      <p>Prenez contact avec notre équipe pour un premier échange gratuit. Nous analyserons votre situation et vous proposerons la solution la plus adaptée à vos besoins.</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span>📧</span>
+          <span>contact@smarttravelconsulting.com</span>
+        </div>
+        <div class="contact-row">
+          <span>📱</span>
+          <span>Disponible via WhatsApp Business</span>
+        </div>
+        <div class="contact-row">
+          <span>🌐</span>
+          <span>TikTok · Facebook · Instagram</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Votre nom">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service souhaité</label>
+        <select>
+          <option value="">Sélectionnez un service...</option>
+          <option>Accompagnement académique</option>
+          <option>Mobilité professionnelle</option>
+          <option>Conseil aux entrepreneurs</option>
+          <option>Voyage premium & sur mesure</option>
+          <option>Traduction & formation</option>
+          <option>Solutions corporate</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea placeholder="Décrivez votre projet en quelques mots..."></textarea>
+      </div>
+      <button class="form-submit">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-mark">STC</div>
+    <span>© 2025 Smart Travel Consulting. Tous droits réservés.</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#apropos">À Propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#segments">Clientèle</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="footer-copy">Conçu avec ♥ pour votre mobilité</span>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.services-grid .service-card, .segments-cards .seg-card, .canaux-grid .canal-item').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.style.padding = '0.8rem 5%';
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+    } else {
+      nav.style.padding = '1.2rem 5%';
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
